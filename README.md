@@ -1,5 +1,10 @@
 # Memultra™
 
+[![PyPI](https://img.shields.io/pypi/v/memultra)](https://pypi.org/project/memultra/)
+[![Conformance](https://img.shields.io/badge/conformance-41%2F41%20checks-brightgreen)](https://github.com/dfrostar/memultra#the-contract-in-one-paragraph)
+[![Network](https://img.shields.io/badge/network-zero-teal)](https://github.com/dfrostar/memultra#what-memultra-is-not)
+[![Discussions](https://img.shields.io/github/discussions/dfrostar/memultra)](https://github.com/dfrostar/memultra/discussions)
+
 **The verification gate for agent memory.**
 
 Your AI agents act on what they remember. Memultra stands between your memory
@@ -75,6 +80,27 @@ does not change under you.
 - **PyPI:** https://pypi.org/project/memultra/
 - **Site:** https://memultra.com
 - **Install:** `pip install memultra`
+
+## Using memultra?
+
+**Show your verification.** Projects that gate their agent memory with memultra
+can wear the badge:
+
+```markdown
+[![memory: gated by memultra](https://img.shields.io/badge/memory-gated%20by%20memultra-2ea44f)](https://github.com/dfrostar/memultra)
+```
+
+**Building something with it?** Tell us in
+[Discussions](https://github.com/dfrostar/memultra/discussions) — what memory
+backend you gate, what the gate catches, what you want next. Production users
+get early access to the **memultra compliance pack** (audit-ready receipt
+schemas, evidence templates, and the verification report format your auditor
+actually wants) before it ships publicly.
+
+**Found a verdict you disagree with?** That is the most valuable issue you can
+file. Open a [Discussion](https://github.com/dfrostar/memultra/discussions)
+with the memory payload shape (no data, just shape) and the verdict — fail-closed
+behavior is a feature, but a wrong *reject* is a bug we want.
 
 ---
 
