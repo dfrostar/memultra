@@ -4,6 +4,7 @@
 [![Conformance](https://img.shields.io/badge/conformance-41%2F41%20checks-brightgreen)](https://github.com/dfrostar/memultra#the-contract-in-one-paragraph)
 [![Network](https://img.shields.io/badge/network-zero-teal)](https://github.com/dfrostar/memultra#what-memultra-is-not)
 [![Discussions](https://img.shields.io/github/discussions/dfrostar/memultra)](https://github.com/dfrostar/memultra/discussions)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 **The verification gate for agent memory.**
 
@@ -106,4 +107,4 @@ behavior is a feature, but a wrong *reject* is a bug we want.
 
 MEMULTRA™ is a trademark of Cheval-Volant LLC.
 
-Apache-2.0. © Cheval-Volant LLC.
+Apache-2.0 — see [LICENSE](LICENSE). © Cheval-Volant LLC.
