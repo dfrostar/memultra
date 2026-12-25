@@ -9,7 +9,8 @@
 **The verification gate for agent memory.**
 
 Your AI agents act on what they remember. Memultra stands between your memory
-system and your agents, and refuses to let unverified memory through.
+system and your agents, and applies fixed rules to what the memory system reports
+about each recall: its confidence score, speculative flag and degraded modes.
 
 Deterministic. Model-free. Zero network. A frozen output contract.
 
@@ -23,13 +24,14 @@ memultra verify --offline   # 41/41 conformance checks, runs anywhere
 ## What executives need to know
 
 ### If you run security (CISO)
-Your agents act on memory your systems cannot currently verify. We measured a
+Your agents act on memory your systems do not currently check. We measured a
 live memory system whose relevance score for the same query moved 0.28 → 3.32
 within minutes — on an unbounded scale nobody had defined. Every one of those
 recalls would have been acted on. Memultra's gate rejected each one and named
-the exact rule violated. **The gate fails closed**: when memory cannot be
-verified, the agent is told to verify, not to guess. Verification runs inside
-your environment — nothing about your data leaves it.
+the exact rule violated. **The gate fails closed**: a payload that breaks the
+contract is rejected, and a low-confidence, speculative or failed-calibration
+recall is sent back to be verified. The gate runs inside your environment —
+nothing about your data leaves it.
 
 ### If you run engineering (CTO / VP Eng)
 Memultra is a deterministic verification layer with a frozen output contract —
@@ -48,11 +50,10 @@ priced like infrastructure, not like another seat license. One install, no
 per-call fees, no telemetry.
 
 ### If you own compliance and risk (CCO / General Counsel / Audit)
-When an auditor asks "what did your agent rely on, and can you prove that
-memory was verified?", the honest answer today is usually no. Memultra
-produces the artifact: every decision records what memory was considered, its
-bounded provenance, and the verdict that let it through — or the exact rule
-that stopped it. That is audit-ready plumbing. (It is not a certification,
+When an auditor asks "what did your agent rely on, and how was it checked?",
+the honest answer today is usually unclear. Memultra helps: each recall payload
+carries its bounded provenance, and the gate returns a repeatable verdict — or
+the exact rule the payload broke. Keep both and you have a record. (It is not a certification,
 and we do not claim one; independent review is scheduled and will be
 published when it exists.)
 
@@ -64,13 +65,15 @@ Memultra's output is governed by a frozen, version-locked schema
 (`v1.0.0`, hash-pinned in every release). Inside that contract, 163,291
 mutation cases and 448 targeted checks ran clean before freeze. When a memory
 payload arrives, the gate returns one of a small set of verdicts — pass,
-borderline, reject — with a prescribed next action, bounded provenance, and a
-fail-closed degraded mode for anything it cannot fully verify. The contract
+borderline, reject — with a prescribed next action. Payloads that break the
+contract are rejected. The contract
 does not change under you.
 
 ## What Memultra is not
 
-- Not a memory store — it verifies the memory other systems produce
+- Not a memory store — it gates the recall results other systems produce
+- Not a fact checker — it does not check whether a memory is true, and a
+  provenance entry marked `verified: false` does not by itself block a pass
 - Not a model — there is nothing to prompt, nothing to fine-tune
 - Not a cloud service — it runs where your agents run
 - Not certified by anyone yet — the conformance suite is public so you can
