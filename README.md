@@ -1,7 +1,7 @@
 # Memultra™
 
 [![PyPI](https://img.shields.io/pypi/v/memultra)](https://pypi.org/project/memultra/)
-[![Conformance](https://img.shields.io/badge/conformance-41%2F41%20checks-brightgreen)](https://github.com/dfrostar/memultra#the-contract-in-one-paragraph)
+[![Conformance](https://img.shields.io/badge/conformance-47%2F47%20checks-brightgreen)](https://github.com/dfrostar/memultra#the-contract-in-one-paragraph)
 [![Network](https://img.shields.io/badge/network-zero-teal)](https://github.com/dfrostar/memultra#what-memultra-is-not)
 [![Discussions](https://img.shields.io/github/discussions/dfrostar/memultra)](https://github.com/dfrostar/memultra/discussions)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -16,7 +16,8 @@ Deterministic. Model-free. Zero network. A frozen output contract.
 
 ```bash
 pip install memultra
-memultra verify --offline   # 41/41 conformance checks, runs anywhere
+memultra verify             # 47/47 conformance checks (version 1.1.0)
+memultra verify --offline   # the same with networking blocked: Linux only, needs unshare or bwrap
 ```
 
 ---
@@ -37,7 +38,7 @@ nothing about your data leaves it.
 Memultra is a deterministic verification layer with a frozen output contract —
 the same input bytes always produce the same verdict. No models, no API keys,
 no network calls, no runtime dependencies. It ships with a public conformance
-suite (41 checks, pass/fail you can run yourself before you trust it), a CLI
+suite (47 checks, pass/fail you can run yourself before you trust it), a CLI
 (`memultra verify`, `memultra route`), and an MCP server mode so agents can
 consult it natively. It gates **any** memory backend — yours, ours, or grep.
 
