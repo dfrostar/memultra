@@ -16,8 +16,8 @@ Deterministic. Model-free. Zero network. A frozen output contract.
 
 ```bash
 pip install memultra
-memultra verify             # 47/47 conformance checks (version 1.1.0)
-memultra verify --offline   # the same with networking blocked: Linux only, needs unshare or bwrap
+memultra verify             # 47/47 conformance checks
+memultra verify --offline   # the same with networking blocked (Linux: unshare or bwrap; macOS: sandbox-exec, from 1.1.1)
 ```
 
 ---
